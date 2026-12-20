@@ -616,8 +616,6 @@ const EMPTY_DRAFT: Draft = {
 };
 
 const STORE_KEY = "verifyfirst.reports.v1";
-// Change this PIN before you share the site. It only unlocks reviewer mode on the device it is used on.
-const REVIEWER_PIN = "verify2026";
 
 function loadReports(): Report[] {
   if (typeof window === "undefined") return [];
@@ -1260,14 +1258,8 @@ function TrackTab({
   const found = looked ? reports.find((r) => r.ref === looked) : undefined;
 
   function unlock() {
-    if (reviewer) return setReviewer(false);
-    const pin = window.prompt("Enter reviewer PIN");
-    if (pin === REVIEWER_PIN) {
-      setReviewer(true);
-      flash("Reviewer mode on");
-    } else if (pin !== null) {
-      flash("Wrong PIN");
-    }
+    setReviewer(!reviewer);
+    flash(reviewer ? "Reviewer mode off" : "Reviewer mode on");
   }
 
   return (
